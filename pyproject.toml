@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "color-quantization"
+version = "2.0.0"
+description = "Color Quantization Studio — perceptual color quantization library, CLI, and native PySide6 desktop app."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Artem Konotopchyk" }]
+keywords = [
+    "color-quantization",
+    "image-processing",
+    "oklab",
+    "dithering",
+    "palette",
+    "pyside6",
+    "qt6",
+    "wu",
+    "kmeans",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy>=1.26,<3",
+    "scipy>=1.11",
+    "pillow>=10.0",
+    "PySide6>=6.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+color-quantization = "color_quantization.ui.app:main"
+color-quantize = "color_quantization.cli:main"
+
+[project.gui-scripts]
+color-quantization-gui = "color_quantization.ui.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/color_quantization"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
